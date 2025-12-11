@@ -1,0 +1,14 @@
+{
+  "name": "variant17-password-generator",
+  "version": "1.0.0",
+  "description": "Вариант 17 — Генератор паролей. Простой Express.js API + статическая страница.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "author": "",
+  "license": "MIT"
+}

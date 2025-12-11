@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Генератор паролей — Вариант 17</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding: 2rem; max-width: 700px; margin: auto; }
+    label { display:block; margin-top: 1rem; }
+    input[type="number"] { width: 80px; }
+    .result { margin-top: 1rem; padding: 1rem; border: 1px solid #ddd; background:#f9f9f9; word-break:break-all; }
+    button { margin-top: .75rem; padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Генератор паролей — Вариант 17</h1>
+  <form id="form">
+    <label>Длина: <input type="number" id="length" value="12" min="1" max="128" /></label>
+    <label><input type="checkbox" id="uppercase" checked /> Верхний регистр (A-Z)</label>
+    <label><input type="checkbox" id="lowercase" checked /> Нижний регистр (a-z)</label>
+    <label><input type="checkbox" id="numbers" checked /> Цифры (0-9)</label>
+    <label><input type="checkbox" id="symbols" /> Символы (!@#$...)</label>
+    <button type="submit">Сгенерировать (fetch GET)</button>
+    <button type="button" id="postBtn">Сгенерировать (fetch POST)</button>
+  </form>
+
+  <div class="result" id="result">Результат появится здесь</div>
+
+  <script>
+    const resultEl = document.getElementById('result');
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const params = new URLSearchParams({
+        length: document.getElementById('length').value,
+        uppercase: document.getElementById('uppercase').checked,
+        lowercase: document.getElementById('lowercase').checked,
+        numbers: document.getElementById('numbers').checked,
+        symbols: document.getElementById('symbols').checked
+      });
+      const res = await fetch('/api/password?' + params.toString());
+      const data = await res.json();
+      resultEl.textContent = data.password;
+    });
+
+    document.getElementById('postBtn').addEventListener('click', async () => {
+      const body = {
+        length: Number(document.getElementById('length').value),
+        uppercase: document.getElementById('uppercase').checked,
+        lowercase: document.getElementById('lowercase').checked,
+        numbers: document.getElementById('numbers').checked,
+        symbols: document.getElementById('symbols').checked
+      };
+      const res = await fetch('/api/password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      resultEl.textContent = data.password;
+    });
+  </script>
+</body>
+</html>
